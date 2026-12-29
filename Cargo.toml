@@ -1,0 +1,27 @@
+[package]
+name = "oculus"
+version = "0.1.0"
+edition = "2021"
+description = "Local gaze, speech and switch control for Windows and macOS"
+license = "GPL-3.0-only"
+publish = false
+
+[dependencies]
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+nokhwa = { version = "=0.10.11", default-features = false, features = ["input-msmf", "decoding"] }
+mediapipe = { version = "=0.1.0", default-features = false }
+windows = { version = "=0.61.3", features = ["Win32_Foundation", "Win32_System_Com", "Win32_System_Ole", "Win32_System_Variant", "Win32_System_Threading", "Win32_UI_Accessibility", "Win32_UI_WindowsAndMessaging", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_HiDpi", "Win32_Graphics_Gdi", "Win32_System_StationsAndDesktops"] }
+windows-sys = { version = "=0.59.0", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_LibraryLoader", "Win32_System_SystemInformation", "Win32_UI_HiDpi", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+nokhwa = { version = "=0.10.11", default-features = false, features = ["input-avfoundation", "decoding"] }
+mediapipe = { version = "=0.1.0", default-features = false }
+global-hotkey = "=0.6.4"
+eframe = { version = "=0.31.1", default-features = false, features = ["glow", "default_fonts", "accesskit"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
